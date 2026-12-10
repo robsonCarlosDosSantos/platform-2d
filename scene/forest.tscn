@@ -1,0 +1,142 @@
+[gd_scene format=4 uid="uid://dxwccjowcl8dq"]
+
+[ext_resource type="PackedScene" uid="uid://c6bv1wt8qety3" path="res://entities/player.tscn" id="1_e2knd"]
+[ext_resource type="TileSet" uid="uid://bkao0wodsvmqo" path="res://tiles/terrain.tres" id="2_2xpkg"]
+[ext_resource type="Texture2D" uid="uid://4ntgm80vjnf5" path="res://sprites/Autumn Forest/Background parts/6 - Distant_trees.png" id="3_gbfvw"]
+[ext_resource type="Texture2D" uid="uid://b47mu7jvfdx6x" path="res://sprites/Autumn Forest/Background parts/5 - Tree_row_BG_2.png" id="4_qxlj4"]
+[ext_resource type="Texture2D" uid="uid://drwrh62cqet5a" path="res://sprites/Autumn Forest/Background parts/4 - Tree_row_BG_1.png" id="5_jo4av"]
+[ext_resource type="Texture2D" uid="uid://d0xh1l0ug4yqy" path="res://sprites/Autumn Forest/Background parts/3 - Bottom_leaf_piles.png" id="6_jxvlp"]
+[ext_resource type="Texture2D" uid="uid://bner0ynjatdra" path="res://sprites/Autumn Forest/Background parts/2 - Trees.png" id="7_gwku7"]
+[ext_resource type="Texture2D" uid="uid://o30sjkkmcxbr" path="res://sprites/Autumn Forest/Background parts/1 - Leaf_top.png" id="8_64es3"]
+[ext_resource type="PackedScene" uid="uid://bmw5i8gwgncgl" path="res://entities/camera.tscn" id="9_jo4av"]
+[ext_resource type="TileSet" uid="uid://xh6n4e7rkq08" path="res://tiles/decoration.tres" id="10_jxvlp"]
+[ext_resource type="PackedScene" uid="uid://c3eterpbl6n8a" path="res://entities/levelEnd.tscn" id="11_gwku7"]
+[ext_resource type="TileSet" uid="uid://dbh7k67c776e4" path="res://tiles/lava.tres" id="11_kmspj"]
+[ext_resource type="PackedScene" uid="uid://unttyvj6ynfa" path="res://entities/skeleton.tscn" id="12_64es3"]
+[ext_resource type="PackedScene" uid="uid://b85gaququwnh5" path="res://entities/broken_block.tscn" id="14_ja8kk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_64es3"]
+size = Vector2(13, 89)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sj5xx"]
+size = Vector2(10, 172)
+
+[node name="Forest" type="Node2D" unique_id=1254904284]
+metadata/_edit_vertical_guides_ = [1050.0]
+
+[node name="Player" parent="." unique_id=912137239 instance=ExtResource("1_e2knd")]
+position = Vector2(16, 184)
+
+[node name="Camera2D" parent="." unique_id=683005052 instance=ExtResource("9_jo4av")]
+position = Vector2(70, 96)
+limit_top = 0
+limit_right = 1050
+
+[node name="Landscape" type="Node2D" parent="." unique_id=330935499]
+
+[node name="6 - Distant-trees" type="Parallax2D" parent="Landscape" unique_id=2004409165]
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(288, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Landscape/6 - Distant-trees" unique_id=817269825]
+texture = ExtResource("3_gbfvw")
+centered = false
+
+[node name="5 - Tree-row-BG-2" type="Parallax2D" parent="Landscape" unique_id=409991306]
+scroll_scale = Vector2(0.2, 0.2)
+repeat_size = Vector2(288, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Landscape/5 - Tree-row-BG-2" unique_id=316910991]
+texture = ExtResource("4_qxlj4")
+centered = false
+
+[node name="4 - Tree-row-BG-1" type="Parallax2D" parent="Landscape" unique_id=27911782]
+scroll_scale = Vector2(0.3, 0.3)
+repeat_size = Vector2(288, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Landscape/4 - Tree-row-BG-1" unique_id=1480803840]
+texture = ExtResource("5_jo4av")
+centered = false
+
+[node name="3 - Bottom-leaf-piles" type="Parallax2D" parent="Landscape" unique_id=957875414]
+scroll_scale = Vector2(0.4, 0.4)
+repeat_size = Vector2(288, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Landscape/3 - Bottom-leaf-piles" unique_id=423304350]
+texture = ExtResource("6_jxvlp")
+centered = false
+
+[node name="2 - Trees" type="Parallax2D" parent="Landscape" unique_id=744286629]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(288, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Landscape/2 - Trees" unique_id=1647084035]
+texture = ExtResource("7_gwku7")
+centered = false
+
+[node name="1 - Leat-top" type="Parallax2D" parent="Landscape" unique_id=1337102929]
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(288, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Landscape/1 - Leat-top" unique_id=1161802387]
+texture = ExtResource("8_64es3")
+centered = false
+
+[node name="TileMaps" type="Node" parent="." unique_id=2045842680]
+
+[node name="Terrain" type="TileMapLayer" parent="TileMaps" unique_id=1873348222]
+z_index = 1
+tile_map_data = PackedByteArray("AAAAAAwAAQADAAEAAAABAAwAAQAEAAEAAAACAAwAAQAEAAEAAAADAAwAAQAEAAEAAAAEAAwAAQAEAAEAAAAFAAwAAQAEAAEAAAAGAAwAAQAEAAEAAAAHAAwAAQAEAAEAAAAIAAwAAQAEAAEAAAAJAAwAAQAEAAEAAAAKAAwAAQAEAAEAAAALAAwAAQAEAAEAAAAMAAwAAQAEAAEAAAANAAwAAQAEAAEAAAAOAAwAAQAEAAEAAAAPAAwAAQAEAAEAAAAQAAwAAQAEAAEAAAARAAwAAQAEAAEAAAASAAwAAQAEAAEAAAATAAwAAQAEAAEAAAAUAAwAAQAEAAEAAAAVAAwAAQAEAAEAAAAWAAwAAQAEAAEAAAAXAAwAAQADAAMAAAAYAAwAAQAEAAUAAAAZAAwAAQAEAAUAAAAaAAwAAQAEAAUAAAAbAAwAAQAFAAUAAAAiAAwAAQADAAUAAAAjAAwAAQAEAAMAAAAkAAwAAQAEAAMAAAAlAAwAAQAEAAMAAAAmAAwAAQAEAAMAAAAnAAwAAQAEAAMAAAAoAAwAAQAEAAMAAAApAAwAAQAEAAMAAAAqAAwAAQAEAAMAAAArAAwAAQAEAAMAAAAsAAwAAQAEAAMAAAAtAAwAAQAEAAMAAAAuAAwAAQAEAAMAAAAvAAwAAQAEAAMAAAAwAAwAAQAFAAMAAAAxAAwAAQAEAAEAAAAyAAwAAQAEAAEAAAAzAAwAAQAEAAEAAAA0AAwAAQAEAAEAAAA1AAwAAQAEAAEAAAA2AAwAAQAEAAEAAAA3AAwAAQAEAAEAAAA4AAwAAQAEAAEAAAA5AAwAAQAEAAEAAAA6AAwAAQAEAAEAAAA7AAwAAQAEAAEAAAA8AAwAAQAEAAEAAAA9AAwAAQAEAAEAAAA+AAwAAQAEAAEAAAA/AAwAAQAEAAEAAABAAAwAAQAEAAEAAABBAAwAAQAEAAEAAABCAAwAAQAEAAEAAABDAAwAAQAEAAEAAABEAAwAAQAEAAEAAABFAAwAAQAEAAEAAABGAAwAAQAEAAEAAABHAAwAAQAEAAEAAABIAAwAAQAEAAEAAABJAAwAAQAEAAEAAABKAAwAAQAEAAEAAABLAAwAAQAEAAEAAABMAAwAAQAEAAEAAABNAAwAAQAEAAEAAABOAAwAAQAEAAEAAABPAAwAAQAEAAEAAABQAAwAAQAEAAEAAABRAAwAAQAEAAEAAABSAAwAAQAEAAEAAABTAAwAAQAEAAEAAABUAAwAAQAEAAEAAABVAAwAAQAEAAEAAABWAAwAAQAEAAEAAABXAAwAAQAEAAEAAABYAAwAAQAEAAEAAABZAAwAAQAEAAEAAABaAAwAAQAEAAEAAABbAAwAAQAEAAEAAABcAAwAAQAEAAEAAABdAAwAAQAEAAEAAABeAAwAAQAEAAEAAABfAAwAAQAEAAEAAABgAAwAAQAEAAEAAABhAAwAAQAEAAEAAABiAAwAAQAEAAEAAABjAAwAAQAEAAEAAABkAAwAAQAEAAEAAABlAAwAAQAEAAEAAABmAAwAAQAEAAEAAABnAAwAAQAEAAEAAABoAAwAAQAEAAEAAABpAAwAAQAEAAEAAABqAAwAAQAEAAEAAABrAAwAAQAEAAEAAABsAAwAAQAEAAEAAABtAAwAAQAEAAEAAAALAAkAAQAJAAMAAAAMAAkAAQAKAAMAAAANAAkAAQANAAMAAAAQAAcAAQAJAAMAAAARAAcAAQAKAAMAAAASAAcAAQANAAMAAAAVAAUAAQAJAAMAAAAWAAUAAQAKAAMAAAAXAAUAAQANAAMAAAAiAAoAAQADAAEAAAAiAAsAAQADAAUAAAAjAAoAAQAEAAEAAAAjAAsAAQAEAAIAAAAkAAoAAQACAAMAAAAlAAoAAQADAAMAAAAkAAsAAQAEAAQAAAAlAAsAAQAEAAQAAAAlAAgAAQADAAEAAAAlAAkAAQADAAIAAAAoAAYAAQADAAEAAAAoAAcAAQADAAIAAAAmAAgAAQACAAMAAAAnAAgAAQACAAMAAAAoAAgAAQADAAMAAAApAAYAAQACAAMAAAAqAAYAAQACAAMAAAArAAYAAQACAAMAAAAsAAYAAQACAAMAAAAtAAYAAQACAAMAAAAuAAYAAQACAAMAAAAvAAYAAQACAAMAAAAwAAYAAQAFAAEAAAAwAAcAAQAFAAIAAAAwAAgAAQAFAAIAAAAwAAsAAQAFAAIAAAAvAAsAAQADAAMAAAAtAAsAAQACAAMAAAAuAAsAAQACAAMAAAAsAAsAAQACAAMAAAArAAsAAQAFAAMAAAArAAkAAQAFAAIAAAArAAoAAQAFAAIAAAAvAAgAAQADAAQAAAArAAgAAQAFAAQAAAAsAAgAAQACAAQAAAAtAAgAAQACAAQAAAAuAAgAAQACAAQAAAAmAAkAAQAEAAMAAAAnAAkAAQAEAAMAAAAoAAkAAQAEAAMAAAApAAkAAQAEAAMAAAAqAAkAAQAEAAMAAAAqAAoAAQAEAAMAAAAqAAsAAQAEAAMAAAApAAsAAQAEAAMAAAAoAAsAAQAEAAMAAAAnAAsAAQAEAAMAAAAmAAsAAQAEAAMAAAAmAAoAAQAEAAMAAAAnAAoAAQAEAAMAAAAoAAoAAQAEAAMAAAApAAoAAQAEAAMAAAApAAgAAQAEAAMAAAAqAAgAAQAEAAMAAAAqAAcAAQAEAAMAAAApAAcAAQAEAAMAAAArAAcAAQAEAAMAAAAsAAcAAQAEAAMAAAAtAAcAAQAEAAMAAAAuAAcAAQAEAAMAAAAvAAcAAQAEAAMAAAAbAAsAAQAFAAUAAAAbAAoAAQAFAAEAAAAaAAsAAQAEAAUAAAAZAAsAAQAEAAUAAAAYAAsAAQAEAAUAAAAXAAsAAQADAAIAAAAXAAoAAQADAAEAAAAYAAoAAQACAAMAAAAZAAoAAQACAAMAAAAaAAoAAQACAAMAAAA=")
+tile_set = ExtResource("2_2xpkg")
+
+[node name="FakeTerrain" type="TileMapLayer" parent="TileMaps" unique_id=877534850]
+z_index = 2
+tile_map_data = PackedByteArray("AAAvAAkAAQADAAUAAAAvAAoAAQADAAUAAAAwAAkAAQAFAAUAAAAwAAoAAQAFAAUAAAA=")
+tile_set = ExtResource("2_2xpkg")
+
+[node name="Decoration" type="TileMapLayer" parent="TileMaps" unique_id=2111793660]
+tile_map_data = PackedByteArray("AABAAAsAAAADAAUAAAA=")
+tile_set = ExtResource("10_jxvlp")
+
+[node name="Lava" type="TileMapLayer" parent="TileMaps" unique_id=661651377 groups=["LethalArea"]]
+z_index = 2
+tile_map_data = PackedByteArray("AAAbAAsAAAAAAAAAAAAcAAsAAAAAAAAAAAAdAAsAAAAAAAAAAAAeAAsAAAAAAAAAAAAfAAsAAAAAAAAAAAAgAAsAAAAAAAAAAAAhAAsAAAAAAAAAAAAiAAsAAAAAAAAAAAAbAAwAAAAAAAEAAAAcAAwAAAAAAAEAAAAdAAwAAAAAAAEAAAAeAAwAAAAAAAEAAAAfAAwAAAAAAAEAAAAgAAwAAAAAAAEAAAAhAAwAAAAAAAEAAAAiAAwAAAAAAAEAAAA=")
+tile_set = ExtResource("11_kmspj")
+
+[node name="LevelEnd" parent="." unique_id=1177296938 instance=ExtResource("11_gwku7")]
+position = Vector2(1064, 180)
+next_level = "tropic"
+
+[node name="CollisionShape2D" parent="LevelEnd" index="0" unique_id=420113925]
+position = Vector2(-4, -32)
+shape = SubResource("RectangleShape2D_64es3")
+
+[node name="Skeleton1" parent="." unique_id=1279902705 instance=ExtResource("12_64es3")]
+position = Vector2(239, 177)
+
+[node name="Skeleton2" parent="." unique_id=124093372 instance=ExtResource("12_64es3")]
+position = Vector2(396, 145)
+
+[node name="Skeleton3" parent="." unique_id=304847373 instance=ExtResource("12_64es3")]
+position = Vector2(555, 145)
+
+[node name="Skeleton4" parent="." unique_id=1850411750 instance=ExtResource("12_64es3")]
+position = Vector2(606, 114)
+
+[node name="LevelStart" type="StaticBody2D" parent="." unique_id=1339277859]
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelStart" unique_id=1232700078]
+position = Vector2(0, 111)
+shape = SubResource("RectangleShape2D_sj5xx")
+
+[node name="BrokenBlock" parent="." unique_id=827502680 instance=ExtResource("14_ja8kk")]
+position = Vector2(62, 136)
+
+[node name="BrokenBlock2" parent="." unique_id=506077211 instance=ExtResource("14_ja8kk")]
+position = Vector2(100, 104)
+
+[node name="BrokenBlock3" parent="." unique_id=1279729921 instance=ExtResource("14_ja8kk")]
+position = Vector2(140, 71)
+
+[editable path="LevelEnd"]

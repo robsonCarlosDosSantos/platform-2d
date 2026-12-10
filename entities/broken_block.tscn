@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://b85gaququwnh5"]
+
+[ext_resource type="Texture2D" uid="uid://dshrptxayny3o" path="res://sprites/Misc. universal tiles/Blocks (16 x 16).png" id="1_bypwj"]
+[ext_resource type="Script" uid="uid://bpupa8eer071y" path="res://scripts/broken_block.gd" id="1_e12t1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e12t1"]
+atlas = ExtResource("1_bypwj")
+region = Rect2(64, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31fco"]
+atlas = ExtResource("1_bypwj")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7hcch"]
+atlas = ExtResource("1_bypwj")
+region = Rect2(80, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sj5xx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e12t1")
+}],
+"loop": 1,
+"name": &"broken",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31fco")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7hcch")
+}],
+"loop": 1,
+"name": &"falling",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sj5xx"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_paj03"]
+size = Vector2(16, 2)
+
+[node name="BrokenBlock" type="StaticBody2D" unique_id=827502680]
+collision_mask = 2
+script = ExtResource("1_e12t1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=553452464]
+sprite_frames = SubResource("SpriteFrames_sj5xx")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1476041629]
+shape = SubResource("RectangleShape2D_sj5xx")
+one_way_collision = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=201532047]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=768425798]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_paj03")
+debug_color = Color(0.8595597, 0.24071828, 0.68224335, 0.41960785)
+
+[node name="BrokenTimer" type="Timer" parent="." unique_id=2867023]
+one_shot = true
+
+[node name="ResetTimer" type="Timer" parent="." unique_id=590108047]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="timeout" from="BrokenTimer" to="." method="_on_broken_timer_timeout"]
+[connection signal="timeout" from="ResetTimer" to="." method="_on_reset_timer_timeout"]
